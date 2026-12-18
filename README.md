@@ -12,7 +12,7 @@
 
 *The model is fine. The server is not. You're on call.*
 
-`released 2 Jan` · `due 8 Jan, 23:59 IST` · `oral 9–10 Jan` · `laptop CPU, no GPU needed`
+`your own pace` · `about 5 days` · `then a 15-minute oral` · `laptop CPU, no GPU needed`
 
 </div>
 
@@ -208,7 +208,7 @@ Tools that help:
 
 ## 📦 What you hand in
 
-Push to your classroom repo before the deadline. CI runs `python serve.py all --server mine` on
+Push to your classroom repo when you're done, and tell us it's ready. CI runs `python serve.py all --server mine` on
 every push, and the grader runs the sealed tickets. CI starts red: the server you inherit misses
 four of the five tickets. It goes green once every public ticket passes.
 
@@ -229,7 +229,7 @@ four of the five tickets. It goes green once every public ticket passes.
 | Public tickets: same | **15** |
 | Calibration (clock vs your A2 T4 numbers) | **10** |
 | Reflection | **10** |
-| Oral, 15 min, 9–10 Jan | pass / redo |
+| Oral, 15 min, once you're done | pass / redo |
 
 A fast server with a wrong explanation scores below a slower one whose author knows exactly why
 it's slow. The leaderboard (sealed-ticket score) is for bragging rights only.
