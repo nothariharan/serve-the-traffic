@@ -209,7 +209,8 @@ Tools that help:
 ## 📦 What you hand in
 
 Push to your classroom repo before the deadline. CI runs `python serve.py all --server mine` on
-every push, and the grader runs the sealed tickets.
+every push, and the grader runs the sealed tickets. CI starts red: the server you inherit misses
+four of the five tickets. It goes green once every public ticket passes.
 
 | File | What |
 | :--- | :--- |
