@@ -1,0 +1,41 @@
+name: serve the traffic
+
+# Runs the public tickets on every push. The sealed tickets are graded by the instructors after the
+# deadline, on their own machines, against a fresh copy of this template.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  public:
+    name: public tickets (W1-W5)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the official harness, model and workloads
+        # Only server/ and DIAGNOSIS.md are yours. Everything else is restored from the template.
+        run: |
+          git remote add template https://github.com/${{ vars.TEMPLATE_REPO || 'nothariharan/serve-the-traffic' }}.git
+          git fetch --depth 1 template main
+          git checkout template/main -- harness model workloads serve.py tests/test_engine.py requirements.txt
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Harness self-tests
+        run: pytest -q tests/test_engine.py
+
+      - name: Scoreboard
+        run: python serve.py all --server mine
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoreboard
+          path: results/
